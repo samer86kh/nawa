@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نادي نوى الرياضي</title>
+<meta name="theme-color" content="#0b5a31">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نادي نوى">
+<link rel="apple-touch-icon" href="WhatsApp%20Image%202026-12-07%20at%2010.35.44%20PM.jpeg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.firebaseapp.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com">
+<link rel="icon" href="WhatsApp%20Image%202026-12-07%20at%2010.35.44%20PM.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f3,#07130c);--card:light-dark(#fff,#0f2117);--ink:light-dark(#0d1f15,#e9f3ec);--mut:light-dark(#5b6d62,#9db3a5);--line:light-dark(#dfe8e1,#1d3527);--g:#0b5a31;--g2:#0f7a42;--gold:#c9a54a;--red:#d62a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mut{color:var(--mut);font-size:14px}
+.btn{min-height:44px;border:0;border-radius:12px;padding:8px 18px;background:var(--g);color:#fff;font-weight:700}
+.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn.del{background:transparent;color:var(--red);border:1px solid var(--line)}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 14px;min-height:36px;background:var(--card);font-size:14px;white-space:nowrap}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.scroll>*{flex:none}
+.sec{margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec h2{font-size:21px}
+.sample{font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:24px 8px;border:1px dashed var(--line);border-radius:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;box-shadow:0 2px 0 var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:10px;padding:0}
+.top img{width:40px;height:40px;border-radius:50%;background:#fff}
+.top b{font-size:18px;flex:1}
+.role{font-size:12px;background:var(--gold);color:#1b1404;border-radius:999px;padding:2px 10px;font-weight:700}
+.tick{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-weight:700;font-size:15px;display:none}
+.tick.on{display:flex}
+.tick span.l{background:#8f1010;padding:6px 12px;flex:none}
+.tick .run{display:inline-block;padding:6px 0;padding-inline-start:100%;animation:run 28s linear infinite}
+@keyframes run{to{transform:translateX(100%)}}
+</style>
+<header class="top"><div class="wrap"><img src="WhatsApp%20Image%202026-12-07%20at%2010.35.44%20PM.jpeg" alt="شعار نادي نوى الرياضي"><b>نادي نوى الرياضي</b><span class="role" id="role" hidden></span></div></header>
+<div class="tick" id="tick"><span class="l">عاجل</span><div style="overflow:hidden;flex:1"><span class="run" id="tickTxt"></span></div></div>
+
+<style>
+.hero{position:relative;color:#fff;background:repeating-linear-gradient(90deg,#0b5a31 0 60px,#0d6538 60px 120px);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:28px}
+.hero img{width:clamp(140px,30vw,220px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px var(--gold),0 18px 40px rgba(0,0,0,.4)}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.hero p{margin:8px 0 14px;opacity:.92}
+.hero .stat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.hero .stat b{display:block;font-size:22px;color:var(--gold)}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.hero .stat{justify-content:center}}
+</style>
+
+<main id="view"></main>
+
+<style>
+.tabs{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:60px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
+.tabs a.on{color:var(--g2)}
+:root[data-theme=dark] .tabs a.on{color:var(--gold)}
+.tabs svg{width:24px;height:24px}
+</style>
+<nav class="tabs" id="tabs"></nav>
+
+<style>
+.sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sp a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-height:112px}
+.sp a i{width:44px;height:44px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center}
+.sp a i svg{width:26px;height:26px}
+.sp a b{font-size:16px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
+.score .n{font-size:28px;font-weight:800;background:var(--g);color:#fff;border-radius:10px;padding:2px 14px;white-space:nowrap;direction:ltr}
+.score .t{font-weight:700}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--line)}
+.badge.w{background:#d7f2df;color:#0b5a31}.badge.l{background:#fbe0e0;color:#a11}.badge.d{background:#f3ead2;color:#6b5414}
+.list{display:grid;gap:10px}
+.news .u{color:var(--red);font-weight:800}
+.post .who{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1404;display:grid;place-items:center;font-weight:800;flex:none}
+.bar{height:34px;border-radius:10px;background:var(--line);position:relative;overflow:hidden;margin:6px 0}
+.bar i{position:absolute;inset:0 0 0 auto;background:color-mix(in srgb,var(--g2) 40%,transparent)}
+.bar span{position:relative;display:flex;justify-content:space-between;padding:4px 12px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.dlg.on{display:flex}
+.dlg .card{width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:60;display:none}
+.note{background:color-mix(in srgb,var(--gold) 18%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));border-radius:14px;padding:12px 14px;font-size:14px}
+</style>
+<div class="dlg" id="dlg"><div class="card" id="dlgBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// إعداد Firebase والإعلانات — نادي نوى الرياضي
+// 1) ضع هنا بيانات مشروعك من Firebase Console ← Project settings ← Your apps ← Web app
+const firebaseConfig = {
+  apiKey: "AIzaSyBSziuX4pjSgJAL9W6lKsFxKAjf1MG3wQ0",
+  authDomain: "nawa-sport-club.firebaseapp.com",
+  projectId: "nawa-sport-club",
+  storageBucket: "nawa-sport-club.firebasestorage.app",
+  messagingSenderId: "507935442109",
+  appId: "1:507935442109:web:c0732a58f422a5c95063d4"
+};
+
+// 2) معرّفات إعلانات AdMob. الموجودة الآن هي معرّفات Google التجريبية الرسمية.
+//    استبدلها بمعرّفاتك الحقيقية من AdMob قبل النشر، ولا تضغط أبداً على إعلاناتك بنفسك.
+const ADMOB = {
+  androidBanner: "ca-app-pub-3940256099942544/6300978111",
+  iosBanner: "ca-app-pub-3940256099942544/2934735716",
+  testing: true // اجعلها false عند النشر
+};
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore, doc, setDoc, getDoc, deleteDoc, collection, onSnapshot,
+  query, where, orderBy, limit, getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const app = initializeApp(firebaseConfig);
+const fs = getFirestore(app);
+const auth = getAuth(app);
+const fb = {
+  doc, setDoc, getDoc, deleteDoc, collection, onSnapshot, query, where, orderBy, limit, getDocs,
+  onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, updateProfile, signOut, sendPasswordResetEmail
+};
+
+// شريط إعلاني أسفل الشاشة، فوق شريط التبويبات. يعمل فقط داخل تطبيق الأندرويد/الآيفون.
+async function ads() {
+  const C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  const AdMob = C.Plugins && C.Plugins.AdMob;
+  if (!AdMob) return;
+  try {
+    await AdMob.initialize({ initializeForTesting: ADMOB.testing });
+    if (C.getPlatform() === "ios") {
+      try { await AdMob.requestTrackingAuthorization(); } catch (_) {}
+    }
+    await AdMob.showBanner({
+      adId: C.getPlatform() === "ios" ? ADMOB.iosBanner : ADMOB.androidBanner,
+      adSize: "ADAPTIVE_BANNER",
+      position: "BOTTOM_CENTER",
+      margin: 64,
+      isTesting: ADMOB.testing
+    });
+    document.body.style.paddingBottom = "calc(140px + env(safe-area-inset-bottom))";
+  } catch (e) { console.log("ads", e); }
+}
+
+{
+const $=s=>document.querySelector(s);const ICON=(document.querySelector('link[rel=apple-touch-icon]')||{}).href||'';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=String(s).split('-').map(Number);if(!y)return esc(s);return new Date(y,m-1,d).toLocaleDateString('ar-SY',{weekday:'short',day:'numeric',month:'long'})};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(!t||isNaN(m))return'';if(m<1)return'الآن';if(m<60)return'قبل '+m+' د';const h=Math.round(m/60);if(h<24)return'قبل '+h+' س';return new Date(t).toLocaleDateString('ar-SY',{day:'numeric',month:'short'})};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)};
+
+const IC={
+home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+sports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>',
+res:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M7 10v4M17 10v4"/></svg>',
+com:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+football:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 3v4M21 10l-5 0M3 10h5M7 20l2.5-5.5M17 20l-2.5-5.5"/></svg>',
+karate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v5M15 9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 2-2h4"/></svg>',
+athletics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v4M6 11l4-3 4 1 3 4M11 15l-1-5"/></svg>',
+swimming:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="7" r="2"/><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2.5-1.5 4.5-1.5S19 18 21 18M4 14l5-4 3 3 3-2"/></svg>',
+handball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="17" cy="6" r="3"/><path d="M4 20l5-6 3 2 2-6M9 14l-2-4 4-2"/></svg>',
+chess:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M9 21h6M8 21l1-6h6l1 6M10 15l-1-5h6l-1 5"/></svg>',
+basketball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>',
+tabletennis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9.5" cy="9.5" r="6"/><path d="M14 14l6 6"/><circle cx="19" cy="5" r="2"/></svg>',
+volleyball:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3c0 5 3 8 8 9M4 8c4 1 7 4 8 9M7 19.5c2-4 6-6 13-5"/></svg>'
+};
+const AGE={b:'البراعم (6–9 سنوات)',a:'الأشبال (10–12 سنة)',n:'الناشئين (13–15 سنة)',s:'الشباب (16–18 سنة)',r:'الرجال / الفريق الأول'};
+const SPORTS=[
+{id:'football',n:'كرة القدم',cats:['b','a','n','s','r'],x:['حراسة المرمى','مدرسة الكرة للمواهب'],d:'اللعبة الأولى في النادي، بفرق لكل الأعمار من مدرسة البراعم حتى الفريق الأول.'},
+{id:'karate',n:'الكاراتيه',cats:['b','a','n','s','r'],x:['الكاتا','الكوميتيه','اختبارات الأحزمة: أبيض ← أصفر ← برتقالي ← أخضر ← أزرق ← بني ← أسود'],d:'تدريب على الانضباط والدفاع عن النفس، ومشاركات في بطولات الكاتا والكوميتيه.'},
+{id:'athletics',n:'ألعاب القوى',cats:['a','n','s','r'],x:['السرعة 100م و200م','المسافات المتوسطة والطويلة','الوثب الطويل والعالي','رمي الجلة والقرص'],d:'مضمار وميدان: جري ووثب ورمي.'},
+{id:'swimming',n:'السباحة',cats:['b','a','n','s','r'],x:['تعليم السباحة للمبتدئين','الحرة والظهر والصدر والفراشة','فريق المسابقات'],d:'من تعليم السباحة حتى فريق المسابقات.'},
+{id:'handball',n:'كرة اليد',cats:['a','n','s','r'],x:[],d:'فرق لكرة اليد للفئات العمرية والرجال.'},
+{id:'basketball',n:'كرة السلة',cats:['b','a','n','s','r'],x:['مدرسة السلة للصغار'],d:'تدريب المهارات واللعب الجماعي ومشاركة في الدوري.'},
+{id:'volleyball',n:'الكرة الطائرة',cats:['n','s','r'],x:['الطائرة الشاطئية'],d:'فرق للناشئين والشباب والرجال.'},
+{id:'tabletennis',n:'كرة الطاولة',cats:['b','a','n','s','r'],x:['فردي','زوجي'],d:'بطولات فردي وزوجي على مدار الموسم.'},
+{id:'chess',n:'الشطرنج',cats:['b','a','n','s','r'],x:['مستوى مبتدئ','مستوى متوسط','مستوى متقدم','الشطرنج السريع والخاطف'],d:'دروس وبطولات داخلية وخارجية لكل الأعمار.'}
+];
+const spN=id=>(SPORTS.find(s=>s.id===id)||{}).n||'عام';
+const GROUPS=[['all','كل المجموعات'],['general','الساحة العامة'],...SPORTS.map(s=>[s.id,s.n]),['parents','أولياء الأمور'],['creative','إبداعات الجمهور']];
+const KINDS={opinion:'رأي',creative:'إبداع',question:'سؤال',support:'تشجيع'};
+
+/* state */
+const S={roles:{},adminNames:{},name:'',news:[],results:[],fixtures:[],videos:[],board:[],sponsors:[],posts:[],poll:null,votes:[],club:{},me:null,owner:false,editor:false,live:false};
+let db=null,user=null,names={};
+const isAdmin=()=>!!S.me&&(S.owner||(S.roles.admins||[]).includes(S.me));
+const rows=snap=>{const a=(snap&&snap.docs)||snap||[];return Array.from(a).map(d=>({id:d.id,...(typeof d.data==='function'?d.data():(d.data||{}))}))};
+const docData=s=>s?(typeof s.data==='function'?s.data():(s.data||s)):null;
+
+/* tabs */
+const TABS=[['home','الرئيسية','home'],['sports','الألعاب','sports'],['results','النتائج','res'],['community','المجتمع','com'],['more','المزيد','more']];
+const route=()=>{const h=(location.hash||'#home').slice(1);return h||'home'};
+function drawTabs(){const r=route().split('-')[0];const m={sport:'sports',news:'home',board:'more',videos:'more',sponsors:'more',join:'more',contact:'more',admin:'more',fixtures:'results'};const cur=m[r]||r;
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" class="${cur===t[0]?'on':''}">${IC[t[2]]}${t[1]}</a>`).join('')}
+
+/* pieces */
+const res=r=>{const u=+r.us,t=+r.them;const k=u>t?'w':u<t?'l':'d';return `<div class="card"><div class="row" style="justify-content:space-between"><span class="mut">${esc(spN(r.sport))} · ${esc(AGE[r.cat]||r.cat||'')}</span><span class="badge ${k}">${k==='w'?'فوز':k==='l'?'خسارة':'تعادل'}</span></div>
+<div class="score" style="margin:10px 0"><span class="t">نوى</span><span class="n">${esc(r.us)} - ${esc(r.them)}</span><span class="t">${esc(r.opp)}</span></div>
+<div class="row mut" style="justify-content:space-between"><span>${esc(r.comp||'')}</span><span>${fmtD(r.date)}</span></div>${adm('results',r.id)}</div>`};
+const fix=f=>`<div class="card"><div class="row" style="justify-content:space-between"><span class="badge">${esc(f.kind||'مباراة')}</span><span class="mut">${esc(spN(f.sport))} · ${esc(AGE[f.cat]||'')}</span></div>
+<h3 style="font-size:18px;margin:8px 0">${f.opp?'نوى × '+esc(f.opp):esc(f.title||'تدريب')}</h3><div class="mut">${fmtD(f.date)} · <span style="white-space:nowrap">${esc(f.time||'')}</span> · ${esc(f.venue||'')}</div>${adm('fixtures',f.id)}</div>`;
+const nws=n=>`<article class="card news">${n.urgent?'<span class="u">عاجل · </span>':''}<span class="mut">${esc(spN(n.sport))} · ${ago(n.at)}</span><h3 style="font-size:18px;margin:6px 0">${esc(n.title)}</h3><p style="margin:0;white-space:pre-line">${esc(n.body)}</p>${adm('news',n.id)}</article>`;
+const adm=(c,id)=>isAdmin()?`<div style="margin-top:10px"><button class="btn sm del" data-del="${c}" data-id="${esc(id)}">حذف</button></div>`:'';
+const empty=(t,c)=>`<div class="empty">${t}${isAdmin()&&c?`<div style="margin-top:10px"><button class="btn sm" data-add="${c}">إضافة</button></div>`:''}</div>`;
+const sec=(t,href,c)=>`<div class="sec"><h2>${t}</h2><div class="row">${isAdmin()&&c?`<button class="btn sm gh" data-add="${c}">+ إضافة</button>`:''}${href?`<a class="mut" href="${href}">عرض الكل</a>`:''}</div></div>`;
+const upcoming=()=>S.fixtures.filter(f=>(f.date||'')>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const byDate=(a,b)=>String(b.date||'').localeCompare(String(a.date||''));
+
+/* views */
+const V={};
+V.home=()=>{const nx=upcoming()[0];const st=S.results.reduce((o,r)=>{+r.us>+r.them?o.w++:+r.us<+r.them?o.l++:o.d++;return o},{w:0,d:0,l:0});
+return `<section class="hero"><div class="wrap"><div><h1>نادي نوى الرياضي</h1><p>درعا – نوى · ${SPORTS.length} ألعاب وفئات عمرية من البراعم حتى الرجال</p>
+<div class="stat"><span><b>${st.w}</b>فوز</span><span><b>${st.d}</b>تعادل</span><span><b>${st.l}</b>خسارة</span><span><b>٥٫٨ ألف</b>متابع</span></div></div><img src="${ICON}" alt="شعار النادي"></div></section>
+<div class="wrap">
+${sec('المباراة القادمة','#fixtures','fixtures')}${nx?fix(nx):empty('لا توجد مباريات مجدولة حالياً.','fixtures')}
+${sec('آخر الأخبار','#news','news')}<div class="list">${S.news.slice(0,3).map(nws).join('')||empty('لا توجد أخبار بعد.','news')}</div>
+${sec('آخر النتائج','#results','results')}<div class="grid2">${S.results.slice().sort(byDate).slice(0,4).map(res).join('')||empty('لم تُسجّل نتائج بعد.','results')}</div>
+${pollBox()}
+${sec('ألعاب النادي','#sports')}${sportGrid()}
+${sec('رعاة النادي','#sponsors','sponsors')}<div class="scroll">${S.sponsors.map(s=>`<span class="chip"><b>${esc(s.name)}</b> ${esc(s.tier||'')}</span>`).join('')||'<span class="mut">مساحة إعلانية متاحة للرعاة — تواصل مع الإدارة.</span>'}</div></div>`};
+const sportGrid=()=>`<div class="sp">${SPORTS.map(s=>`<a href="#sport-${s.id}"><i>${IC[s.id]}</i><b>${s.n}</b><span class="mut">${s.cats.length} فئات</span></a>`).join('')}</div>`;
+V.sports=()=>`<div class="wrap">${sec('الألعاب والفئات')}<p class="mut" style="margin-top:0">اختر اللعبة لرؤية فئاتها ونتائجها ومواعيدها.</p>${sportGrid()}</div>`;
+V.sport=id=>{const s=SPORTS.find(x=>x.id===id);if(!s)return V.sports();const rs=S.results.filter(r=>r.sport===id).sort(byDate),fx=upcoming().filter(f=>f.sport===id),nw=S.news.filter(n=>n.sport===id);
+return `<div class="wrap"><div class="row" style="margin-top:18px;gap:12px"><span style="width:56px;height:56px;border-radius:14px;background:var(--g);color:#fff;display:grid;place-items:center">${IC[s.id].replace('<svg','<svg width="32" height="32"')}</span><div><h1 style="font-size:30px">${s.n}</h1><span class="mut">${esc(s.d)}</span></div></div>
+${sec('الفئات العمرية')}<div class="list">${s.cats.map(c=>`<div class="card row" style="justify-content:space-between"><b>${AGE[c]}</b><span class="row"><span class="mut">${rs.filter(r=>r.cat===c).length} نتيجة</span><a class="btn sm gh" href="#community" data-grp="${s.id}">مجموعة اللعبة</a></span></div>`).join('')}</div>
+${s.x.length?`${sec('الأقسام والمستويات')}<div class="row">${s.x.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`:''}
+${sec('المواعيد القادمة',null,'fixtures')}<div class="list">${fx.map(fix).join('')||empty('لا مواعيد قادمة لهذه اللعبة.')}</div>
+${sec('النتائج',null,'results')}<div class="grid2">${rs.map(res).join('')||empty('لا نتائج بعد.')}</div>
+${sec('الأخبار',null,'news')}<div class="list">${nw.map(nws).join('')||empty('لا أخبار بعد.')}</div></div>`};
+let fSport='all',fCat='all';
+const filt=()=>`<div class="scroll" style="margin-bottom:8px">${[['all','كل الألعاب'],...SPORTS.map(s=>[s.id,s.n])].map(([k,n])=>`<button class="chip ${fSport===k?'on':''}" data-fs="${k}">${n}</button>`).join('')}</div>
+<div class="scroll">${[['all','كل الفئات'],...Object.entries(AGE)].map(([k,n])=>`<button class="chip ${fCat===k?'on':''}" data-fc="${k}">${n.split(' (')[0]}</button>`).join('')}</div>`;
+const pass=x=>(fSport==='all'||x.sport===fSport)&&(fCat==='all'||x.cat===fCat);
+V.results=()=>`<div class="wrap">${sec('النتائج',null,'results')}${filt()}<div class="grid2" style="margin-top:12px">${S.results.filter(pass).sort(byDate).map(res).join('')||empty('لا نتائج تطابق الاختيار.')}</div>
+${sec('المواعيد القادمة','#fixtures','fixtures')}<div class="list">${upcoming().filter(pass).slice(0,5).map(fix).join('')||empty('لا مواعيد قادمة.')}</div></div>`;
+V.fixtures=()=>`<div class="wrap">${sec('جدول المباريات والتدريبات',null,'fixtures')}${filt()}<div class="list" style="margin-top:12px">${upcoming().filter(pass).map(fix).join('')||empty('لا مواعيد قادمة.')}</div></div>`;
+V.news=()=>`<div class="wrap">${sec('الأخبار',null,'news')}<div class="list">${S.news.map(nws).join('')||empty('لا أخبار بعد.','news')}</div></div>`;
+
+let grp='all';
+V.community=()=>{const ps=S.posts.filter(p=>grp==='all'||p.group===grp);
+return `<div class="wrap">${sec('مجتمع نوى')}<p class="mut" style="margin-top:0">شارك رأيك وإبداعاتك وتشجيعك ضمن مجموعات الألعاب.</p>
+<div class="scroll">${GROUPS.map(([k,n])=>`<button class="chip ${grp===k?'on':''}" data-g="${k}">${n}</button>`).join('')}</div>
+${S.me?`<form class="card" id="pf" style="margin:12px 0"><textarea id="pt" maxlength="800" placeholder="اكتب رأيك أو قصيدتك أو تحليلك للمباراة…" required></textarea>
+<div class="row" style="margin-top:8px"><select id="pk" style="flex:1 1 120px">${Object.entries(KINDS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
+<select id="pg" style="flex:1 1 140px">${GROUPS.slice(1).map(([k,n])=>`<option value="${k}" ${grp===k?'selected':''}>${n}</option>`).join('')}</select></div>
+<input id="pl" type="url" placeholder="رابط صورة أو فيديو (اختياري، يبدأ بـ https://)" style="margin-top:8px">
+<div class="row" style="justify-content:space-between;margin-top:8px"><span class="mut">يراجع المشرفون المشاركات ويحذفون المخالف.</span><button class="btn" >نشر</button></div></form>`:'<div class="empty" style="margin:12px 0">جارٍ الاتصال بالخادم…</div>'}
+<div class="list">${ps.map(post).join('')||empty('كن أول من يشارك في هذه المجموعة.')}</div></div>`};
+const post=p=>{const nm=p.name||'مشجع';const mine=p.uid===S.me;
+return `<div class="card post"><div class="who"><span class="av">${esc(nm.trim()[0]||'م')}</span><div><b>${esc(nm)}</b><div class="mut">${esc(KINDS[p.kind]||'')} · ${esc((GROUPS.find(g=>g[0]===p.group)||[])[1]||'')} · ${ago(p.at)}</div></div></div>
+<p style="margin:0;white-space:pre-line">${esc(p.text)}</p>${/^https:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">فتح الرابط المرفق</a>`:''}
+${mine||isAdmin()?`<div style="margin-top:8px"><button class="btn sm del" data-dp="1" data-id="${esc(p.id)}">حذف</button></div>`:''}</div>`};
+
+const pollBox=()=>{const p=S.poll;if(!p||!p.q)return isAdmin()?`${sec('تصويت الجمهور',null,'poll')}${empty('لا يوجد تصويت حالياً.','poll')}`:'';
+const vs=S.votes.filter(v=>v.poll===p.pid);const tot=vs.length||0;const mine=vs.find(v=>v.id===S.me);
+return `${sec('تصويت الجمهور',null,'poll')}<div class="card"><h3 style="font-size:18px;margin-bottom:8px">${esc(p.q)}</h3>${(p.opts||[]).map((o,i)=>{const c=vs.filter(v=>v.choice===i).length,pc=tot?Math.round(c*100/tot):0;
+return `<button class="bar" style="width:100%;border:${mine&&mine.choice===i?'2px solid var(--g2)':'0'};display:block;text-align:start" data-vote="${i}"><i style="width:${pc}%"></i><span><b>${esc(o)}</b><span>${pc}%</span></span></button>`}).join('')}
+<div class="mut">${tot} صوت${mine?' · صوّتّ':''}</div></div>`};
+
+V.more=()=>`<div class="wrap">${sec('المزيد')}<div class="list">${[['#board','أعضاء مجلس الإدارة'],['#fixtures','جدول المباريات والتدريبات'],['#videos','الفيديوهات'],['#news','كل الأخبار'],['#join','التسجيل والاشتراكات'],['#sponsors','الرعاة والإعلان'],['#contact','تواصل معنا'],...(isAdmin()?[['#admin','لوحة التحكم']]:[])].map(([h,t])=>`<a class="card" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;align-items:center;min-height:56px" href="${h}"><b>${t}</b><span class="mut">‹</span></a>`).join('')}</div>
+<div class="card row" style="justify-content:space-between;margin-top:12px">${S.me&&!S.anon?`<span>مرحباً ${esc(S.name||'')}</span><button class="btn gh" data-logout>تسجيل الخروج</button>`:`<span>${S.name?'مرحباً '+esc(S.name):'تصفّح وشارك بلا حساب'}</span><button class="btn gh" data-login>دخول الإدارة</button>`}</div>
+<div class="note" style="margin-top:16px"><b>ثبّت التطبيق على هاتفك:</b> على الآيفون افتح الرابط في Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على الأندرويد افتحه في Chrome ← القائمة ⋮ ← «إضافة إلى الشاشة الرئيسية».</div></div>`;
+V.board=()=>`<div class="wrap">${sec('مجلس الإدارة',null,'board')}<div class="grid2">${S.board.slice().sort((a,b)=>(+a.order||99)-(+b.order||99)).map(m=>`<div class="card row" style="gap:12px"><span class="av" style="width:52px;height:52px;font-size:20px">${esc(String(m.name||'؟').trim()[0])}</span><div><b>${esc(m.name)}</b><div class="mut">${esc(m.role)}</div>${adm('board',m.id)}</div></div>`).join('')||empty('لم تُضف أسماء أعضاء الإدارة بعد.','board')}</div></div>`;
+V.videos=()=>`<div class="wrap">${sec('الفيديوهات',null,'videos')}<div class="grid2">${S.videos.map(v=>`<div class="card"><div style="aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,var(--g),#063a1f);display:grid;place-items:center;color:#fff"><svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div><b style="display:block;margin-top:8px">${esc(v.title)}</b><div class="row" style="justify-content:space-between"><span class="mut">${esc(spN(v.sport))}</span>${/^https:\/\//.test(v.url||'')?`<a href="${esc(v.url)}" target="_blank" rel="noopener">مشاهدة</a>`:''}</div>${adm('videos',v.id)}</div>`).join('')||empty('لا فيديوهات بعد. يمكن إضافة روابط فيسبوك أو يوتيوب.','videos')}</div></div>`;
+V.sponsors=()=>`<div class="wrap">${sec('الرعاة والإعلان',null,'sponsors')}<div class="grid2">${S.sponsors.map(s=>`<div class="card"><b>${esc(s.name)}</b><div class="mut">${esc(s.tier||'راعٍ')}</div>${/^https:\/\//.test(s.url||'')?`<a href="${esc(s.url)}" target="_blank" rel="noopener">زيارة</a>`:''}${adm('sponsors',s.id)}</div>`).join('')||empty('لا رعاة مسجلون بعد.','sponsors')}</div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:18px">أعلن مع نادي نوى</h3><p class="mut">مساحة شعار في الصفحة الرئيسية، رعاية فئة عمرية أو لعبة، أو رعاية قميص الفريق. للتواصل: <span dir="ltr" style="white-space:nowrap">+963 993 556 303</span></p></div></div>`;
+V.join=()=>{const pl=S.club.plans||[];return `<div class="wrap">${sec('التسجيل والاشتراكات')}<div class="grid2">${pl.map(p=>`<div class="card"><b style="font-size:18px">${esc(p.name)}</b><div style="font-size:24px;font-weight:800;color:var(--g2);margin:6px 0">${esc(p.price)}</div><div class="mut" style="white-space:pre-line">${esc(p.desc)}</div></div>`).join('')||empty('لم تُحدد خطط الاشتراك بعد.')}</div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:18px">سجّل ابنك في إحدى الفئات</h3><p class="mut">تواصل مع إدارة النادي عبر الهاتف أو واتساب أو صفحة فيسبوك، مع ذكر اللعبة وعمر اللاعب.</p><p dir="ltr" style="font-weight:700;text-align:right">+963 993 556 303</p></div></div>`};
+V.contact=()=>`<div class="wrap">${sec('تواصل معنا')}<div class="card"><p><b>العنوان:</b> نوى – درعا – سوريا</p><p><b>الهاتف / واتساب:</b> <span dir="ltr" style="white-space:nowrap">+963 993 556 303</span></p><p><a href="https://www.facebook.com/nawa.sport.club" target="_blank" rel="noopener">صفحة النادي على فيسبوك</a> · <a href="https://wa.me/963993556303" target="_blank" rel="noopener">مراسلة واتساب</a></p></div></div>`;
+
+V.admin=()=>{if(!isAdmin())return `<div class="wrap">${sec('لوحة التحكم')}${empty('هذه الصفحة للمدير والمشرفين فقط.')}</div>`;
+const ad=S.roles.admins||[];
+return `<div class="wrap">${sec('لوحة التحكم')}<div class="grid2">${[['news','خبر / خبر عاجل'],['results','نتيجة مباراة'],['fixtures','موعد مباراة أو تدريب'],['videos','فيديو'],['board','عضو إدارة'],['sponsors','راعٍ'],['poll','تصويت جديد']].map(([c,t])=>`<button class="btn gh" data-add="${c}">+ ${t}</button>`).join('')}</div>
+${S.owner?`${sec('المشرفون (حتى اثنين)')}<div class="card"><p class="mut" style="margin-top:0">أنت المدير العام. يجب أن يكون للمشرف حساب في التطبيق أولاً، ثم أدخل بريده هنا. قواعد الخادم ترفض أكثر من مشرفَين.</p>
+<div class="list">${ad.map(id=>`<div class="row" style="justify-content:space-between"><b>${esc(S.adminNames[id]||'مشرف')}</b><button class="btn sm del" data-rmad="${esc(id)}">إزالة</button></div>`).join('')||'<span class="mut">لا مشرفين بعد.</span>'}</div>
+${ad.length<2?`<label for="ads">البريد الإلكتروني للمشرف</label><div class="row"><input id="ads" type="email" style="flex:1" dir="ltr"><button class="btn" id="adFind">إضافة</button></div>`:'<p class="mut">اكتمل العدد الأقصى (2).</p>'}</div>
+${sec('خطط الاشتراك')}<div class="card"><p class="mut" style="margin-top:0">سطر لكل خطة: الاسم | السعر | الوصف</p><textarea id="plans">${esc((S.club.plans||[]).map(p=>[p.name,p.price,p.desc].join(' | ')).join('\n'))}</textarea><button class="btn" id="savePlans" style="margin-top:8px">حفظ</button></div>`:''}</div>`};
+
+/* forms */
+const opt=(o,v)=>Object.entries(o).map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('');
+const spO=Object.fromEntries([['general','عام'],...SPORTS.map(s=>[s.id,s.n])]);
+const F={
+news:{t:'خبر جديد',f:[['title','العنوان'],['body','التفاصيل','ta'],['sport','اللعبة',spO],['urgent','خبر عاجل؟',{'':'لا','1':'نعم – يظهر في شريط العاجل'}]]},
+results:{t:'نتيجة مباراة',f:[['sport','اللعبة',spO],['cat','الفئة',AGE],['opp','الفريق المنافس'],['us','أهداف نوى','n'],['them','أهداف المنافس','n'],['comp','البطولة'],['date','التاريخ','d']]},
+fixtures:{t:'موعد',f:[['kind','النوع',{'مباراة':'مباراة','تدريب':'تدريب','بطولة':'بطولة'}],['sport','اللعبة',spO],['cat','الفئة',AGE],['opp','المنافس (للمباريات)'],['date','التاريخ','d'],['time','الوقت','t'],['venue','المكان']]},
+videos:{t:'فيديو',f:[['title','العنوان'],['url','الرابط (https://)'],['sport','اللعبة',spO]]},
+board:{t:'عضو إدارة',f:[['name','الاسم'],['role','المنصب'],['order','الترتيب','n']]},
+sponsors:{t:'راعٍ',f:[['name','الاسم'],['tier','نوع الرعاية'],['url','الموقع (اختياري)']]},
+poll:{t:'تصويت جديد',f:[['q','السؤال'],['opts','الخيارات (سطر لكل خيار)','ta']]}
+};
+function openForm(c){const d=F[c];if(!d)return;$('#dlgBody').innerHTML=`<form id="af"><h2 style="font-size:22px">${d.t}</h2>${d.f.map(([k,l,ty])=>`<label for="f_${k}">${l}</label>${typeof ty==='object'?`<select id="f_${k}">${opt(ty)}</select>`:ty==='ta'?`<textarea id="f_${k}" required></textarea>`:`<input id="f_${k}" type="${ty==='n'?'number':ty==='d'?'date':ty==='t'?'time':'text'}" ${ty==='d'?`value="${today()}"`:''} ${['opp','comp','url','tier','order','venue','time'].includes(k)?'':'required'}>`}`).join('')}
+<div class="row" style="margin-top:14px"><button class="btn">حفظ</button><button type="button" class="btn gh" data-close>إلغاء</button></div></form>`;
+$('#dlg').classList.add('on');$('#af').onsubmit=async e=>{e.preventDefault();const o={};d.f.forEach(([k])=>o[k]=$('#f_'+k).value.trim());await saveItem(c,o)}}
+async function saveItem(c,o){if(!db)return toast('غير متصل');try{if(c==='poll'){const id=uid();await db.doc('polls/current').set({pid:id,q:o.q,opts:o.opts.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,6),at:Date.now()})}
+else{if(c==='news'){o.urgent=!!o.urgent;o.at=Date.now()}await db.doc(c+'/'+uid()).set({...o,by:S.me})}$('#dlg').classList.remove('on');toast('تم الحفظ')}catch(e){toast('تعذّر الحفظ: ليست لديك صلاحية')}}
+
+/* render */
+function render(){const r=route();const[k,arg]=r.split(/-(.+)/);$('#view').innerHTML=(V[k]||V.home)(arg);drawTabs();
+const ur=S.news.filter(n=>n.urgent).slice(0,3);$('#tick').classList.toggle('on',ur.length>0);$('#tickTxt').textContent=ur.map(n=>n.title).join('   ◆   ');
+const rl=$('#role');rl.hidden=!isAdmin();rl.textContent=S.owner?'المدير العام':'مشرف'}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
+if(ds.close!==undefined||e.target.id==='dlg'){$('#dlg').classList.remove('on');return}
+if(ds.add){openForm(ds.add);return}
+if(ds.fs){fSport=ds.fs;render();return}if(ds.fc){fCat=ds.fc;render();return}
+if(ds.g){grp=ds.g;render();return}if(ds.grp){grp=ds.grp}
+if(ds.del){if(!confirmBox(t))return;try{await db.doc(ds.del+'/'+ds.id).delete();toast('تم الحذف')}catch(_){toast('تعذّر الحذف')}return}
+if(ds.dp){if(!confirmBox(t))return;try{await db.doc('posts/'+ds.id).delete();toast('تم الحذف')}catch(_){toast('تعذّر الحذف')}return}
+if(ds.login!==undefined){openAuth();return}
+if(ds.logout!==undefined){await fb.signOut(auth);toast('تم تسجيل الخروج');return}
+if(ds.vote!==undefined){if(!S.me)return toast('جارٍ الاتصال…');if(!S.poll)return;try{await db.doc('votes/'+S.me).set({poll:S.poll.pid,choice:+ds.vote,at:Date.now()})}catch(_){toast('تعذّر التصويت')}return}
+if(ds.rmad){const a=(S.roles.admins||[]).filter(x=>x!==ds.rmad);try{await db.doc('config/roles').set({owner:S.roles.owner,admins:a})}catch(_){toast('تعذّر')}return}
+if(t.id==='adFind'){const em=$('#ads').value.trim().toLowerCase();if(!em)return;try{const q=await fb.getDocs(fb.query(fb.collection(fs,'users'),fb.where('email','==',em)));if(q.empty)return toast('لا يوجد حساب بهذا البريد');const id=q.docs[0].id;const a=[...new Set([...(S.roles.admins||[]),id])].slice(0,2);await db.doc('config/roles').set({owner:S.roles.owner,admins:a});toast('أُضيف المشرف')}catch(_){toast('تعذّر: تحقق من الصلاحيات')}return}
+if(t.id==='savePlans'){const pl=$('#plans').value.split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(a=>a[0]).map(([name,price,desc])=>({name,price:price||'',desc:desc||''}));try{await db.doc('config/club').set({plans:pl});toast('تم الحفظ')}catch(_){toast('تعذّر الحفظ')}}
+});
+function confirmBox(t){if(t.dataset.sure)return true;t.dataset.sure=1;t.textContent='اضغط مجدداً للتأكيد';setTimeout(()=>{delete t.dataset.sure;t.textContent='حذف'},3000);return false}
+document.addEventListener('submit',async e=>{if(e.target.id!=='pf')return;e.preventDefault();if(!S.me)return toast('جارٍ الاتصال… حاول بعد لحظة');const text=$('#pt').value.trim();if(!text)return;if(!S.name)return askName(()=>e.target.requestSubmit());
+const link=$('#pl').value.trim();const last=+(localStorage.getItem('nawa_last')||0);if(Date.now()-last<30000)return toast('انتظر قليلاً قبل النشر مجدداً');
+try{await db.doc('posts/'+uid()).set({uid:S.me,name:(S.name||'مشجع').slice(0,40),text:text.slice(0,800),kind:$('#pk').value,group:$('#pg').value,link:/^https:\/\//.test(link)?link.slice(0,300):'',at:Date.now()});localStorage.setItem('nawa_last',Date.now());toast('نُشرت مشاركتك')}catch(_){toast('تعذّر النشر')}});
+
+render();
+
+/* auth */
+function lsName(){try{return localStorage.getItem('nawa_name')||''}catch(_){return''}}
+function askName(then){$('#dlgBody').innerHTML=`<form id="nmf"><h2 style="font-size:22px">ما اسمك؟</h2><p class="mut">يظهر اسمك مع مشاركاتك. لا حاجة لأي حساب.</p><label for="nm_i">الاسم</label><input id="nm_i" maxlength="40" required><div class="row" style="margin-top:14px"><button class="btn">متابعة</button><button type="button" class="btn gh" data-close>إلغاء</button></div></form>`;$('#dlg').classList.add('on');$('#nmf').onsubmit=e=>{e.preventDefault();S.name=$('#nm_i').value.trim();try{localStorage.setItem('nawa_name',S.name)}catch(_){}$('#dlg').classList.remove('on');then&&then()}}
+function openAuth(mode='in'){$('#dlgBody').innerHTML=`<form id="auf"><h2 style="font-size:22px">${mode==='in'?'تسجيل الدخول':'حساب جديد'}</h2>
+${mode==='up'?'<label for="au_n">الاسم الذي يظهر للجمهور</label><input id="au_n" maxlength="40" required>':''}
+<label for="au_e">البريد الإلكتروني</label><input id="au_e" type="email" dir="ltr" required autocomplete="email">
+<label for="au_p">كلمة المرور (8 أحرف على الأقل)</label><input id="au_p" type="password" dir="ltr" minlength="8" required autocomplete="${mode==='in'?'current-password':'new-password'}">
+<div class="row" style="margin-top:14px"><button class="btn">${mode==='in'?'دخول':'إنشاء الحساب'}</button><button type="button" class="btn gh" data-close>إلغاء</button></div>
+<div class="row" style="margin-top:10px;justify-content:space-between"><button type="button" class="btn sm gh" id="auSw">${mode==='in'?'ليس لدي حساب':'لدي حساب'}</button>${mode==='in'?'<button type="button" class="btn sm gh" id="auRs">نسيت كلمة المرور</button>':''}</div></form>`;
+$('#dlg').classList.add('on');$('#auSw').onclick=()=>openAuth(mode==='in'?'up':'in');
+const rs=$('#auRs');if(rs)rs.onclick=async()=>{const em=$('#au_e').value.trim();if(!em)return toast('اكتب بريدك أولاً');try{await fb.sendPasswordResetEmail(auth,em);toast('أُرسل رابط إعادة التعيين إلى بريدك')}catch(_){toast('تعذّر الإرسال')}};
+$('#auf').onsubmit=async e=>{e.preventDefault();const em=$('#au_e').value.trim().toLowerCase(),pw=$('#au_p').value;
+try{if(mode==='up'){const nm=$('#au_n').value.trim();const c=await fb.createUserWithEmailAndPassword(auth,em,pw);await fb.updateProfile(c.user,{displayName:nm});await fb.setDoc(fb.doc(fs,'users/'+c.user.uid),{name:nm,email:em,at:Date.now()});S.name=nm}
+else await fb.signInWithEmailAndPassword(auth,em,pw);$('#dlg').classList.remove('on');toast('أهلاً بك')}catch(err){toast(String(err.code||'').includes('email-already')?'البريد مستخدم مسبقاً':'بيانات غير صحيحة')}}}
+
+/* live data (Firebase) */
+db={doc:p=>({set:o=>fb.setDoc(fb.doc(fs,p),o),delete:()=>fb.deleteDoc(fb.doc(fs,p))})};
+let q;const later=()=>{clearTimeout(q);q=setTimeout(render,60)};
+const sub=(c,fn,qq)=>fb.onSnapshot(qq||fb.collection(fs,c),s=>{fn(rows(s));later()},()=>{});
+S.live=true;
+sub('news',a=>S.news=a,fb.query(fb.collection(fs,'news'),fb.orderBy('at','desc'),fb.limit(40)));sub('results',a=>S.results=a,fb.query(fb.collection(fs,'results'),fb.orderBy('date','desc'),fb.limit(80)));sub('fixtures',a=>S.fixtures=a);
+sub('videos',a=>S.videos=a);sub('board',a=>S.board=a);sub('sponsors',a=>S.sponsors=a);sub('votes',a=>S.votes=a);
+sub('posts',a=>S.posts=a,fb.query(fb.collection(fs,'posts'),fb.orderBy('at','desc'),fb.limit(60)));
+fb.onSnapshot(fb.doc(fs,'config/club'),d=>{S.club=d.data()||{};later()},()=>{});fb.onSnapshot(fb.doc(fs,'config/roles'),d=>{S.roles=d.data()||{};S.owner=!!S.me&&S.roles.owner===S.me;loadAdminNames();later()},()=>{});
+sub('polls',a=>S.poll=a.find(d=>d.id==='current')||null);
+async function loadAdminNames(){if(!S.owner)return;for(const id of S.roles.admins||[]){if(S.adminNames[id])continue;try{const d=await fb.getDoc(fb.doc(fs,'users/'+id));S.adminNames[id]=(d.data()||{}).name||'مشرف'}catch(_){}}later()}
+fb.onAuthStateChanged(auth,u=>{if(!u){fb.signInAnonymously(auth).catch(()=>{});}S.me=u?u.uid:null;S.anon=!!(u&&u.isAnonymous);S.name=u?(u.displayName||lsName()||''):'';S.owner=!!S.me&&S.roles.owner===S.me;loadAdminNames();later()});
+ads();
+}
+</script>
+</body>
+</html>
